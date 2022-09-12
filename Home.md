@@ -1,5 +1,14 @@
 # Documentation
+This is a brief description of how the visualization tool works.
+
 ## Index
+1. [Overview](#Overview)
+1. [App index](#App-index)
+1. [User Options](#User-Options)
+1. [All perspectives manager](#All-perspectives-manager)
+   1. [Node dimensions strategy](#Node-dimensions-strategy)
+1. [Perspective view](#Perspective-view)
+   1. [Events Controller](#Events-Controller) 
 
 ## Overview
 This project is divided in 4 different code blocks represented in the following figure, each one with different functionality:
@@ -10,6 +19,8 @@ This project is divided in 4 different code blocks represented in the following 
 * The **perspective view** (green). Creates the vis.js network with the necessary options, updates the legend configuration, reacts to all vis.js events like on-click events and creates 2 tables to show the data of the currently clicked node and community.
 
 The arrows indicate roughly what object is the parent of each object.
+
+![Project outline](https://github.com/MarcoExpPer/SPICE-visualization-ReactPort/blob/main/vis%20diagram.png)
 
 
 ## App index
@@ -46,7 +57,6 @@ The **Options** dropdown has different options to customize how the info of each
 
 
 ## All perspectives manager
-
 
 The All perspective manager creates all perspective views, broadcasts any necessary data to all perspectives and controls what perspective has the focus of the user to track where to show the tooltip. (there is only one tooltip for all perspectives).
 
