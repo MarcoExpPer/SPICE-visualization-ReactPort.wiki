@@ -40,8 +40,6 @@ The user options are composed of several different and independent dropdowns.
 
 The **FIle Source** dropdown allows the user to change the source of all perspectives. Current supported options are local files and this project github repository. The APL is still work in progress.
 
-The **Layout** dropdown allows the user to change how different perspectives are shown when they are paired. When two views are active, the layout will change to allow easier comparisons between both views. This choice chooses between paring them horizontally, shrinking their width, or vertically, shrinking the height.
-
 The **Options** dropdown has different options to customize how the info of each vis.js network is shown:
 
 * **Hide node labels** (active by default). Hides the id and label parameters of every node in the vis network and in the data tables.
@@ -51,7 +49,9 @@ The **Options** dropdown has different options to customize how the info of each
 * **Make edge width variable**. Changes the width of every edge to scale with its value.
 * **Activate node border**. Activate a third dimension for all nodes, the border’s color,  if the networks have a third explicit community value.
 
-**Select perspectives** dropdown is disabled unless an available file source is selected. Allows the user to activate or disable each available perspective. Blue means the perspective is already active, purple means its loading and white means is disabled.
+**Select perspectives** dropdowns are disabled unless an available file source is selected. Allows the user to activate or disable each available perspective. Red means the perspective is already active, black means its loading and white means is disabled.
+
+**Middle Buttons** There are two buttons between both Select perspectives dropdowns that allow the user to collapse one of the perspectives to see bigger the other perspective.
 
 **Legend** dropdown is disabled if all perspectives are disabled. It allows the user to see what each node’s dimension means. The user can also click each legend option to conceal all nodes that contain that value.
 
