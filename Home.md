@@ -25,20 +25,19 @@ The arrows indicate roughly what object is the parent of each object.
 
 ## App index
 
-The app index creates: a toolbar componente that will hold all user options, the all perspectives manager and auxiliary objects to send and validate GET requests.	
+The app index creates: a toolbar component that will hold all user options and auxiliary objects to send and validate GET requests.	
 
-All user options are stored in three different states, an object called viewOptions with the options that will be used by each perspective view, the layout that will be used by the all perspectives manager and the fileSource.
+All user options are stored in 2 diferent objets. An object called viewOptions with the options that will be used by each perspective view to change how they are view and the fileSource that saves where should the perspectives be looked for.
 
-During the start up of the application or when the user selects a new FileSource, the request manager will send a GET request to the selected source, the promise will be validated and updated in the allPerspectives state. The user options will react accordingly disabling the legend and updating the available perspectives while the all perspectives manager will clear all active perspectives and reset itself to default.
+During the start up of the application or when the user selects a new FileSource, the request manager will send a GET request to the selected source asking for the files whose ID is in the url parameters ("perspective1" and "perspective2"), and any correct validated perspective will be loaded.
 
-All active perspectives are sorted in pairs inside the viewData manager. Whenever the user selects a specific perspective, it will be requested and validated before adding it to the viewData manager.
-
+To change the loaded perspectives, the user needs to change the URL to update any url parameter to the desired ID. The application can load two perspectives at the same time, only one or even none. Although loading none is kind of useless.
 
 ## User Options
 
 The user options are composed of several different and independent dropdowns.
 
-The **FIle Source** dropdown allows the user to change the source of all perspectives. Current supported options are local files and this project github repository. The APL is still work in progress.
+The **FIle Source** dropdown allows the user to change the source of the perspectives. Current supported options are local files and this project development github repository. The APL is still work in progress. The github option exist to be able to easily update the files that are being loaded in the webpage deployment without changing files in the main branch.
 
 The **Options** dropdown has different options to customize how the info of each vis.js network is shown:
 
@@ -46,23 +45,22 @@ The **Options** dropdown has different options to customize how the info of each
 * **Hide unselected edges**. Hides all edges that are not directly connected to the selected node. Hide all edges if there is no node selected.
 * **Minimum similarity slider** (0.5 by default). Hides all edges with less than the value. Has priority above the previous option.
 * **Remove % of edges slider**. Deletes a random percentage of all edges of the network. Edges deleted won't be shown or highlighted in any way. Greatly improves performance for edge heavy networks.
-* **Make edge width variable**. Changes the width of every edge to scale with its value.
 * **Activate node border**. Activate a third dimension for all nodes, the border’s color,  if the networks have a third explicit community value.
 
-**Select perspectives** dropdowns are disabled unless an available file source is selected. Allows the user to activate or disable each available perspective. Red means the perspective is already active, black means its loading and white means is disabled.
+**Middle Buttons** There are two buttons in the middle of the toolbar that allows the user to collapse one of the perspectives to see bigger the other perspective.
 
-**Middle Buttons** There are two buttons between both Select perspectives dropdowns that allow the user to collapse one of the perspectives to see bigger the other perspective.
-
-**Legend** dropdown is disabled if all perspectives are disabled. It allows the user to see what each node’s dimension means. The user can also click each legend option to conceal all nodes that contain that value.
+**Legend** dropdown allows the user to see what each node’s dimension means. The user can also click each legend option to conceal all nodes that contain that value.
 
 
 ## All perspectives manager
 
 The All perspective manager creates all perspective views, broadcasts any necessary data to all perspectives and controls what perspective has the focus of the user to track where to show the tooltip. (there is only one tooltip for all perspectives).
 
-This object receives all active perspectives already sorted in pairs. Depending on if a perspective is in a pair or is single, it will use the layout option to adapt the perspective view.
+This object receives the perspective data validated, ready to be visualized.
 
-The viewOptions object is shared between all perspective views, so whenever an option changes, all those components can react to the change. Additionally, when a node in a network is clicked, the id of the selected node will change for all active perspectives, allowing each perspective to show the data they have about that node.
+The viewOptions object is shared between all perspective views, so whenever an option changes, all those components can react to the change. 
+
+The selectedObject state represent the one single object that can be selected between all networks. Whenever the user clicks somewhere, this object will be cleared or updated.
 
 Whenever the user clicks inside a network, that network will get the focus and will be able to show the tooltip with the data if the tooltip is enabled. Each perspective view has the responsibility of enabling the tooltip.
 
@@ -72,7 +70,7 @@ All perspectives must follow the same legend configuration, so when the first pe
 
 The dimension strategy object has the responsibility of changing all node visual dimensions to match the relation explicit-community-value -> dimension. For example, all nodes whose language explicit community value is “ENG” will be blue, if its “SPA” it will be red, etc.
 
-Currently there are 3 different dimensions. The first two are always activated if there are enough explicit communities, the third dimension must be manually activated in the options dropdown because it disrupts the visualization.
+Currently there are 3 different dimensions. The first two are always activated if there are enough explicit communities, the third dimension must be manually activated in the options dropdown because it can disrupt the visualization.
 
 **Node’s background color**. As the name suggests, it changes the background color of the node. When a node is concealed, it will change to a semi-transparent gray color.
 
@@ -87,13 +85,17 @@ Currently there are 3 different dimensions. The first two are always activated i
 The perspective view creates a vis.js network, creates all its configuration, and reacts to vis.js events and viewOptions object changes. 
 To make the organization easier, there are different objects with different responsibilities that interact with each component of vis.js networks.
 
-The **perspective view component** is the proper react component that will create the network and will connect the reactions to viewOptions changes and other states with each object.
+The **perspective view component** is the proper react component that will create the network and will connect the reactions to viewOptions changes and other states with each object. This component also creates the table with the data of the selected object.
 
-**Node visuals** is an object in charge of interacting with the node dimensions strategy object to change how nodes are viewed and if they should be concealed. If the option is yet to be created, it parses all nodes to obtain all explicit communities and its values and creates a new node dimensions strategy. Additionally, it changes the location of all nodes of the network to match a circular pattern for easier visualization.
+**Node visuals** is an object in charge of interacting with the node dimensions strategy object to change how nodes are viewed if they are selected and if they should be concealed.
 
-**Edge visuals** is an equivalent object but for edges. Controls how edges are seen and when they should be concealed, hidden or removed.
+**Node Explicit Communities** is an object in charge of parsing all nodes explicit communities to create the node dimensions strategy and to update communities with a percentage of the explicit parameters of the users that compose the community.
 
-**Bounding Boxes** iterates over all nodes to obtain the list of each implicit community, the nodes inside such a community and calculates a bounding box that surrounds all of them. With this information is capable of drawing the bounding boxes and knowing if a coordinate of the network is inside a bounding box.
+**Node Location** is an object in charge of visualy separating nodes in their respective implicit communities and then separate them again in a circle around a fixed point.
+
+**Edge visuals** is an equivalent to Node visuals but for edges. Controls how edges are seen and when they should be concealed, hidden or removed.
+
+**Boxes Controller** iterates over all nodes to obtain the list of each implicit community, the nodes inside such a community and calculates a bounding box that surrounds all of them. With this information is capable of drawing the bounding boxes and knowing if a coordinate of the network is inside a bounding box.
 
 ### Events Controller
 The events controller is an object more complex that interacts with all the above objects depending on the vis.js’s event fired.
@@ -108,6 +110,8 @@ There is another more complex event related to the **user click** that interacts
 
 When a **node is clicked**. This network is set as the focused network, all networks data tables are updated with this node information and community data, a tooltip pops out nearby the node in the focused network showing the node’s data. All networks zoom to fit in the canvas all nodes directly connected with the clicked node and all other nodes are concealed. All edges directly connected are highlighted.
 
-When a **bounding box is clicked**. This network is set as the focused network, all networks data tables are cleared, except the network clicked that shows the information of the community data related to the bounding box. A tooltip pops nearby the bounding box with the community’s data. This network zooms to fit all nodes inside the bounding box while unselecting any node or edge previously selected.
+When a **bounding box is clicked** two diferent thing happens depending on the owner of the bounding box. 
+- The network where the user clicked is set as the focused network, shows the information of the community data related to the bounding box. A tooltip pops nearby the bounding box with the community’s data. This network zooms to fit all nodes inside the bounding box while unselecting any node or edge previously selected.
+- The other networks look for the users inside the bounding box in their respective networks, any user found is highlighted.
 
 When **nothing is clicked**. All networks zooms out to fit all nodes of each network while unselecting any node or edge previously selected and clearing all dataTables.
