@@ -1,5 +1,5 @@
 # Documentation
-This is a brief description of how the visualization tool works.
+This is a description of how the application code works.
 
 ## Index
 1. [Overview](#Overview)
