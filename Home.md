@@ -7,10 +7,10 @@ This is a description of how the application code works.
     1. [Structure of App UI](#Structure-of-App-UI)
 1. [Visualization Tool](#Visualization-Tool)
 1. [Perspective Builder](#Perspective-Builder)
-    1. [Structure of the UI](#Structure-of-ConfigurationTool-UI)
+    1. [Structure of the Perspective Builder UI](#Structure-of-ConfigurationTool-UI)
     1. [Structure of a seedFile](#Structure-of-a-seedFile)
 1. [Save Perspectives](#Save-Perspectives)
-    1. [Structure of the UI](#Structure-of-SavePerspectives-UI)
+    1. [Structure of the Save Perspectives UI](#Structure-of-SavePerspectives-UI)
 
 
 ## Overview
@@ -152,7 +152,7 @@ Artworks array has all the artworks shown in the 2.iv dropdown
 This object has all the available algorythms to select from the 5.i dropdown. One of them will have default to true meaning it will be picked when dev mode is not active.
 
 ```json
-    "HetchStructure": false
+    "BeliefStructure": false
 ```
 If true, the flat text of the 2nd row sentence will change a bit to fit Hetch wording better. Like changing artworks for Beliefs.
 
