@@ -5,9 +5,10 @@ This is a description of how the application code works.
 1. [Overview](#Overview)
 1. [Visualization Tool](#Visualization-Tool)
 1. [Perspective Builder](#Perspective-Builder)
-    1. [Structure of the UI](#Structure-of-the-UI)
+    1. [Structure of the UI](#Structure-of-ConfigurationTool-UI)
     1. [Structure of a seedFile](#Structure-of-a-seedFile)
-1. [Manage Perspectives](#Manage-Perspectives)
+1. [Save Perspectives](#Save-Perspectives)
+    1. [Structure of the UI](#Structure-of-SavePerspectives-UI)
 
 
 ## Overview
@@ -17,7 +18,7 @@ The project has 3 features:
 
 * **Perspective Builder** is another feature to create personalized perspectives picking what similarity/dissimilarity to pick, what artworks attributes to compare and more advanced options.
 
-* **Manage Perspectives** is a feature that allows the user to download perspectives from the CM to upload later to a CM. 
+* **Save Perspectives** is a feature that allows the user to download perspectives from the CM to upload later to a CM. 
 
 ## Visualization Tool
 
@@ -25,13 +26,15 @@ The project has 3 features:
 
 ## Perspective Builder
 
+The perspective Builder allows the user to select different options to create a new perspective for visualization purpouses.
+
 There are two files that create the Perspective Builder:
 
 **ConfigurationToolUtils.ts:** This file has all the data structures related to the Perspective builder, has different functions to create the initial options shown in the UI and creates the json file that will be sent to the Community Model to create the perspective.
 
 **ConfigurationTool.tsx:** creates all the UI elements, connects the Community Model with this feature to download the seedFile and send the new perspectives, and holds the logic of what options are shown depending on the User interactions.
 
-### Structure of the UI
+### Structure of ConfigurationTool UI
 
 The UI is divided in rows:
 1. The first row has two buttons, one to toggle the DevMode an another to close the Perspective Builder.
@@ -122,4 +125,16 @@ This object has all the available algorythms to select from the 5.i dropdown. On
 ```
 If true, the flat text of the 2nd row sentence will change a bit to fit Hetch wording better. Like changing artworks for Beliefs.
 
-## Manage Perspectives
+## Save Perspectives
+
+This feature is simple, allows the user to select different perspectives and download theirs perspectives configuration files:
+
+**SavePerspectives.tsx:** This file has the UI components, show the different available perspectives to download and tells the RequestManager to download them.
+
+### Structure of SavePerspectives UI
+
+The UI is divided in rows:
+1. The first row has a button to exit the feature.
+2. The second row has a button to toggle the state of all perspectives. If the checkbox is unchecked, clicking it will select all available perspectives, otherwise it will deselect all perspectives. Additionaly, this row also has the button to actualy download the selected perspectives.
+3. The last row is a list of all the available perspectives to download. Selected ones will be highlighted in red and will be downloaded.
+
