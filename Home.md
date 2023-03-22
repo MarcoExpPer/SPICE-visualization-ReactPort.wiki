@@ -5,6 +5,7 @@ This is a description of how the application code works.
 1. [Overview](#Overview)
 1. [Visualization Tool](#Visualization-Tool)
 1. [Perspective Builder](#Perspective-Builder)
+      1.[Structure of the UI](#Structure-of-the-UI)
 1. [Manage Perspectives](#Manage-Perspectives)
 
 
@@ -23,6 +24,101 @@ The project has 3 features:
 
 ## Perspective Builder
 
-Two 
+There are two files that create the Perspective Builder:
+
+**ConfigurationToolUtils.ts:** This file has all the data structures related to the Perspective builder, has different functions to create the initial options shown in the UI and creates the json file that will be sent to the Community Model to create the perspective.
+
+**ConfigurationTool.tsx:** creates all the UI elements, connects the Community Model with this feature to download the seedFile and send the new perspectives, and holds the logic of what options are shown depending on the User interactions.
+
+### Structure of the UI
+
+The UI is divided in rows:
+1. The first row has two buttons, one to toggle the DevMode an another to close the Perspective Builder.
+2. The second row has a sentence to configurate the perspective.
+     1. There is a similarity dropdown that defines how to compare the following option.
+     2. An option Selector to pick what to focus on the comparison (emotions, sentiments, values).
+     3. There is another similarity dropdown that defines how to compare the artworks/beliefs attributes.
+     4. As a special case, if same similarity is selected, a new dropdown to pick what artwork to focus on the same-similarity.
+     5. If dev mode is active and same-similarity is not selected, a slider will appear allowing the user to adjust at what range two interactions should be assumed to be similar/dissimilar. Hovering the slider will show a little explanation of the slider
+3. The third row has 2 big areas to pick different attributes.
+     1. Legend Attributes show the different available attributes that will be shown in the legend of the perspective. Only the first two selected will be visually shown, the other attributes will only be shown as part of the user's data shown in the DataTable.
+     2. Artworks Attributes allows to pick what attributes to use when similar/dissimilar is selected in the second similarity dropdown. If dev mode is active, each attribute will have a dropdown to pick what similarity function to use.
+     3. If dev mode is active, a button with an arrow will appear at the right of artworks attributes. Clicking it will toggle a textArea that shows the json sent to the Community Model. 
+
+4. The forth and last row allows the user to write the name of the perspective to create, and to actualy send the perspective.
+5. Additionaly, if dev mode is selected, a new row between the first and the second will be created. This row allows the user to pick what clustering algorythm to use, and with a slider, adjust the explanability weight, hovering over the slider will show an explanation of this slider.
+
+Structure of a seedFile:
+
+The seed file is created by different objects:
+```json
+    "user_attributes": [
+        {
+            "att_name": "demographics.explicit-community",
+            "att_type": "String"
+        }
+    ],
+```
+The objects inside user_attributes are the ones that will be shown in the legend Attributes checkboxes of 3.i
+```json
+    "interaction_similarity_functions": [
+        {
+            "name": "ExtendedPlutchikEmotionSimilarity",
+            "params": [],
+            "on_attribute": {
+                "att_name": "interest.emotions",
+                "att_type": "dict"
+            },
+            "interaction_object": {
+                "att_name": "id",
+                "att_type": "String"
+            }
+        }
+    ],
+```
+The objects inside interaction_similarity_functions are the ones shown in the 2.ii options selector. if its empty, the first similarity dropdown and the options dropdown will be hidden.
+```json
+    "artwork_attributes": [
+        {
+            "on_attribute": {
+                "att_name": "author",
+                "att_type": "String"
+            },
+            "sim_function": [
+                {
+                    "name": "EqualSimilarityDAO",
+                    "params": [],
+                    "default": true
+                }
+            ]
+        }
+    ],
+```
+The objects inside artwork_attributesare the ones that will be shown in the Artworks Attributes checkboxes of 3.ii. Addiitonaly, all the objects inside sim_function are the available devmode-algorytms shown when dev mode is active as 3.iii says.
+
+```json
+    "artworks": [
+        {
+            "name": "1610",
+            "id": "22769"
+        }
+    ],
+```
+Artworks array has all the artworks shown in the 2.iv dropdown
+```json
+    "algorithm": [
+        {
+            "name": "agglomerative",
+            "params": [],
+            "default": false
+        }
+    ],
+```
+This object has all the available algorythms to select from the 5.i dropdown. One of them will have default to true meaning it will be picked when dev mode is not active.
+
+```json
+    "HetchStructure": false
+```
+If true, the flat text of the 2nd row sentence will change a bit to fit Hetch wording better. Like changing artworks for Beliefs.
 
 ## Manage Perspectives
