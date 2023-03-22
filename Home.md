@@ -5,7 +5,8 @@ This is a description of how the application code works.
 1. [Overview](#Overview)
 1. [Visualization Tool](#Visualization-Tool)
 1. [Perspective Builder](#Perspective-Builder)
-      1.[Structure of the UI](#Structure-of-the-UI)
+    1. [Structure of the UI](#Structure-of-the-UI)
+    1. [Structure of a seedFile](#Structure-of-a-seedFile)
 1. [Manage Perspectives](#Manage-Perspectives)
 
 
@@ -48,7 +49,7 @@ The UI is divided in rows:
 4. The forth and last row allows the user to write the name of the perspective to create, and to actualy send the perspective.
 5. Additionaly, if dev mode is selected, a new row between the first and the second will be created. This row allows the user to pick what clustering algorythm to use, and with a slider, adjust the explanability weight, hovering over the slider will show an explanation of this slider.
 
-Structure of a seedFile:
+### Structure of a seedFile
 
 The seed file is created by different objects:
 ```json
