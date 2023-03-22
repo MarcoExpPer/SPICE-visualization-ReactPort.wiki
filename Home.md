@@ -3,13 +3,16 @@ This is a description of how the application code works.
 
 ## Index
 1. [Overview](#Overview)
-1. [App index](#App-Index)
+2. [App index](#App-Index)
     1. [Structure of App UI](#Structure-of-App-UI)
-1. [Visualization Tool](#Visualization-Tool)
-1. [Perspective Builder](#Perspective-Builder)
+3. [Visualization Tool](#Visualization-Tool)
+    1. [Visualization of Perspectives](#Visualization-of-perspectives)
+    2. [DataColumn](#DataColumn)
+    3. [Control of each perspective](#Control-of-each-perspective)
+4. [Perspective Builder](#Perspective-Builder)
     1. [Structure of the Perspective Builder UI](#Structure-of-ConfigurationTool-UI)
-    1. [Structure of a seedFile](#Structure-of-a-seedFile)
-1. [Save Perspectives](#Save-Perspectives)
+    2. [Structure of a seedFile](#Structure-of-a-seedFile)
+5. [Save Perspectives](#Save-Perspectives)
     1. [Structure of the Save Perspectives UI](#Structure-of-SavePerspectives-UI)
 
 
@@ -53,6 +56,40 @@ From left to right the buttons are:
 
 ## Visualization Tool
 
+The visualization tool is the main feature of the application and is divided across different, complex and simple components. It can be divided in three main parts.
+
+**Visualization of perspectives** is the portion in charge of showing vis.js network, interactions with the user clicks between all active perspectives and to share some states between all active perspectives. Like what the user has clicked or if any of the perspectives should be collapsed.
+
+**DataColumn** is a column at the side of an active perspective (that is not collapsed). In this column, the user can see different information based on what the user has clicked. If the user clicks a node, the dataColumn will show the Node's information including its community. If a Community is clicked, only the community's information will be shown.
+
+**Control of each perspective** is the backend of the visualization. It tells the **Visualization of perspectives** what's the color of each node in the network, reacts to the user events, draw the bounding boxes of the communities, separate the nodes in their communities in a specific layout and more things.
+
+### Visualization of perspectives
+This component on itself can be divided into two components:
+
+**PerspectivesGroup.tsx** is in charge of the shared states between the networks like what is the current selected object, what network is the user clicking. The tooltip is created here depending on the location of the current selected object. If two perspectives are active, this component also collapses the perspectives based on the Collapse Buttons clicks. When all perspectives are unloaded, it restart's everything to default.
+
+**PerspectiveView.tsx** is the component that actually adds the vis.js network to the visualization. Creates the DataColumn and the network controller while also communicating user events to that controller. There are two examples of these events, when the user changes any visualization option (like show labels), this component will detect that change and will tell the network controller to update all nodes to show their labels. The other event is when a shared state between perspectives is modified, for example when the user clicks on a node, perspectivesGroup.tsx will update the new selected object, and PerspectiveView.tsx will try to recognize if the node clicked is from this network, is a medoid or its from the other network. In any case, it will tell the network controller what to do.
+ 
+### DataColumn
+
+The data column is created by different, simpler components to show different information to the user. Each dataColumn is related to a perspective data, so the information shown in each of them may be differ even when the same user exists in both perspectives. 
+
+Additionally, when showing explanations about implicit attributes of a community, the user can interact with a treeMap or a button to filter the visualization based on that attribute. In the case of a treeMap, all communities that have the same explanation and have the clicked attribute as its greater value will be highlighted. In the case of a list with buttons, any community that has the same explanation with the clicked attribute will be highlighted.
+
+**DataColumn.tsx** shows the information about a community and creates the nodePanel of the selected user. The community information is divided in two areas:
+*  **Basic information** at the start of the community Description, lists the name of the community, the number of citizens and the artworks most relevant to this community. Artworks are represented as panels with the name of the author, the tittle of the artwork, and image of the artwork and the number of users of this community that has interacted with it. These panels are slotted into an accordion.
+*  **Community's explanations** after the Basic information, the different community explanations will be shown. Each type of explanation will change how they are visually represented. 
+    * Explicit attribute bars. Two bars will show the % of each explicit attribute (legend attributes) of all users of the community.
+    * Implicit attribute map. The implicit attributes of the community will be shown as a word cloud and as a treeMap. Clicking on any of the values of the treeMap will filter the visualization to match all communities with such value as the greatest value of its map.
+    * Implicit attribute list. Similar to the previous explanation, the implicit attributes of the community will be shown as a list of attributes with a red button at the left of each row. Clicking the button will filter all communities to highlight any community that contains this explanation and the clicked value.
+    * Medoid explanation. Each community has a representative user, this explanation shows the nodePanel of such user.
+
+**nodePanel.tsx** creates a panel with the information and data from the user, excluding any description of the community, because that's the DataColumn.tsx responsibility. This panel will list the user's explicit attributes (legend attributes), its implicit attributes (if they exist) and will list all the user's contributions in two accordions. First the interactions related to its community, and then all the other interactions. 
+
+Each interaction is represented in a similar way as artworks relevant to a community. It will show the same data about the artwork related to the interaction, but it will include some text originated from the user, and a wordCloud/treeMap of the emotions felt by the user.
+
+### Control of each perspective
 
 
 ## Perspective Builder
