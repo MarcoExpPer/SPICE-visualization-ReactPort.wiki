@@ -3,6 +3,8 @@ This is a description of how the application code works.
 
 ## Index
 1. [Overview](#Overview)
+1. [App index](#App-Index)
+    1. [Structure of App UI](#Structure-of-App-UI)
 1. [Visualization Tool](#Visualization-Tool)
 1. [Perspective Builder](#Perspective-Builder)
     1. [Structure of the UI](#Structure-of-ConfigurationTool-UI)
@@ -12,13 +14,40 @@ This is a description of how the application code works.
 
 
 ## Overview
-The project has 3 features:
+The project is divided in 4 features/components:
+
+* **App.tsx** is a component that links all the other features, holds the higher level state of the application and share different global variables between them, like the requestManager to connect VISIR with the Community Model.
 
 * **Visualization tool** is the main feature of the application. Loads perspectives for visualization purpouses and the user can interact with the nodes and communities of the network.
 
 * **Perspective Builder** is another feature to create personalized perspectives picking what similarity/dissimilarity to pick, what artworks attributes to compare and more advanced options.
 
 * **Save Perspectives** is a feature that allows the user to download perspectives from the CM to upload later to a CM. 
+
+## App Index
+
+The app index creates the base UI components to be able to use all the other features of the application. Additionally, it creates and maintains other different states/objects that will be used everywhere in VISIR.
+
+**App.tsx:** has the navigation bar component that holds the main options and features of the application. It also has the states/objects as already told.
+
+**RequestManager.ts:** is a class that centralizes all the communication with the Community Model. From requesting a list with all available perspectives to sending perspective configuration files.
+
+**CTranslation.ts:** is a class that centralizes the translation and localization of the application.
+
+### Structure of App UI
+
+The structure of the App UI is mostly a navigation bar with different buttons and dropdowns to activate/deactivate different options.
+From left to right the buttons are:
+
+1. VISIR button, clicking it will refresh the webpage.
+2. (_AllVisirOptions.tsx_). AllVisirOptions button, the cog button. This dropdown allows the user to pick the source of the visualization files and configurate some visualization options. 
+3. Save Perspectives button, the floppy disk button. This button opens the [Save Perspectives](#Save-Perspectives) feature.
+4. Perspective Builder button, the screwdriver-wrench button. Clicking it will open the [Perspective Builder](#Perspective-Builder) feature.
+5. (_SelectPerspectiveDropdown.tsx_). Select Perspective Button (A and B). Allows the user to pick up to two different perspectives to visualize.
+6. Collapse Button (left and right). They only appear if two perspectives are active. They will collapse the visualization to one of the sides to increase the view space of one of the networks without losing the secondary network.
+7. Update Button, the rotating arrows button. Clicking it will clear the active perspectives and will ask the CM for an update on the available perspectives.
+8. (_LegendComponent.tsx_). Legend Button. This dropdown toggles the Legend information. Here the user can see the relationship between the users colors and shapes with their explicit community values. Addittionaly, the user can click the legend rows to hide all the users with such attributes.
+9. When the width of the screen is not enought to fit all options, a hamburger button will appear with some of these options removed from the navigation bar, to save space.
 
 ## Visualization Tool
 
@@ -30,9 +59,9 @@ The perspective Builder allows the user to select different options to create a 
 
 There are two files that create the Perspective Builder:
 
-**ConfigurationToolUtils.ts:** This file has all the data structures related to the Perspective builder, has different functions to create the initial options shown in the UI and creates the json file that will be sent to the Community Model to create the perspective.
+**ConfigurationToolUtils.ts** has all the data structures related to the Perspective builder, has different functions to create the initial options shown in the UI and creates the json file that will be sent to the Community Model to create the perspective.
 
-**ConfigurationTool.tsx:** creates all the UI elements, connects the Community Model with this feature to download the seedFile and send the new perspectives, and holds the logic of what options are shown depending on the User interactions.
+**ConfigurationTool.tsx** creates all the UI elements, connects the Community Model with this feature to download the seedFile and send the new perspectives, and holds the logic of what options are shown depending on the User interactions.
 
 ### Structure of ConfigurationTool UI
 
@@ -129,7 +158,7 @@ If true, the flat text of the 2nd row sentence will change a bit to fit Hetch wo
 
 This feature is simple, allows the user to select different perspectives and download theirs perspectives configuration files:
 
-**SavePerspectives.tsx:** This file has the UI components, show the different available perspectives to download and tells the RequestManager to download them.
+**SavePerspectives.tsx** has the UI components, show the different available perspectives to download and tells the RequestManager to download them.
 
 ### Structure of SavePerspectives UI
 
