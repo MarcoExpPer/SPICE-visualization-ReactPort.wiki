@@ -34,6 +34,8 @@ The app index creates the base UI components to be able to use all the other fea
 
 **CTranslation.ts:** is a class that centralizes the translation and localization of the application.
 
+**LoadingFrontPanel.tsx:** is a basic component, but it's important for all the application. This component disables the interactions of the user with VISIR while something is loading in the background. For example, when a new perspective is being requested to the Community model.
+
 ### Structure of App UI
 
 The structure of the App UI is mostly a navigation bar with different buttons and dropdowns to activate/deactivate different options.
