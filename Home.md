@@ -91,6 +91,15 @@ Each interaction is represented in a similar way as artworks relevant to a commu
 
 ### Control of each perspective
 
+Each perspective has its own set of controllers that parses the perspective's data, configurates the visualization options of the vis.js network and reacts to the different events that may happen while playing with the visualization.
+
+* **networkController.ts** is the main controller that creates and initialize vis.js options, and iterates over all nodes and edges to initialize all the other controllers.
+* **EventsCtrl.ts** is the controller in charge of answering back any event from this network like a click on a node, or any other external event detected in PerspectiveView.tsx, like a click in a node of another network or some visualization option change.
+* **nodeExplicitComms.ts** must analyze the explicit community data from all users to know the % of such attributes for each community. This controller also parses each node interactions to know what are the most relevant to each community.
+* **nodeLocation.ts** visually separates each community in a circular pattern. Each community on its own also separates all their users in another circle to improve the visualization of each perspective. If any of the communities overlap with any other, the separation algorithm will be run again with an increased base distance.
+* **nodeVisualsCtrl.ts** changes the color and shape of all nodes depending on their state (focused, selected, unselected), the legend configuration options and their explicit communities values. If this is the first network loaded, this controller will also create the dimensionStrategy object. A shared object between all active perspectives and the legend, that relates each user explicit community value with a color/shape.
+* **BoxesController.ts** calculates the bounding box created by all users of the same community, knows if a click is inside any of them and colors those bounding boxes. When a community is highlighted, this controller will increase the bounding box border width of such community and turn the border color black.
+* **edgeVisualsCtrl.ts** changes the color of the edges depending on their selected/unselected state. (An edge is selected if any of their source nodes is selected). This controller also removes edges below a certain threshold or hide all edges that are not selected, these options are accesible from the navigation bar and the visualization options dropdown.
 
 ## Perspective Builder
 
